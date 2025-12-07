@@ -1,0 +1,14 @@
+# Node modules
+node_modules/
+dist/
+.env
+.env.*
+*.log
+
+# Build artifacts
+*.mp3
+*.wav
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+{
+    "groq": {
+        "chat_model": "llama-3.3-70b-versatile",
+        "code_model": "llama-3.3-70b-versatile"
+    },
+    "huggingface": {
+        "enabled": false,
+        "base_url": "https://router.huggingface.co/hf-inference/models",
+        "chat_model": "meta-llama/Llama-3.3-70B-Instruct",
+        "code_model": "deepseek-ai/deepseek-coder-6.7b-base"
+    }
+}

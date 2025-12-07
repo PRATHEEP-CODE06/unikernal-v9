@@ -1,0 +1,40 @@
+id: support_agent
+description: "Handle customer support queries"
+steps:
+  - id: classify
+    type: llm
+    task: chat
+    prompt: |
+      Classify the following user issue into one of these categories:
+      - technical
+      - billing
+      - account
+      - other
+      
+      User issue: {{input}}
+      
+      Return only the category name.
+
+  - id: handle_technical
+    when: output('classify') contains 'technical'
+    type: llm
+    task: chat
+    prompt: |
+      The user has a technical issue: {{input}}
+      Provide a helpful troubleshooting step.
+
+  - id: handle_billing
+    when: output('classify') contains 'billing'
+    type: llm
+    task: chat
+    prompt: |
+      The user has a billing issue: {{input}}
+      Ask for their invoice ID or transaction date.
+
+  - id: reply
+    type: llm
+    task: chat
+    prompt: |
+      Summarize the resolution for the user.
+      Issue type: {{classify}}
+      Resolution: {{handle_technical}} {{handle_billing}}

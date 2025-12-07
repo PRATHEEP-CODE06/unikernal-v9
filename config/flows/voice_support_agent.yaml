@@ -1,0 +1,17 @@
+id: voice_support_agent
+description: "Handle voice interactions"
+steps:
+  - id: process_voice
+    type: tool
+    tool: "voice:process_audio" # Conceptual tool, actual logic is in VoiceAgent
+    
+  - id: generate_reply
+    type: llm
+    task: chat
+    prompt: |
+      Respond to the user's voice message: {{process_voice}}
+      Keep it short and conversational.
+
+  - id: synthesize_speech
+    type: tool
+    tool: "voice:synthesize" # Conceptual tool

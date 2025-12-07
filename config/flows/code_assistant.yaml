@@ -1,0 +1,24 @@
+id: code_assistant
+description: "Assist with coding tasks"
+steps:
+  - id: analyze
+    type: llm
+    task: chat
+    prompt: |
+      Analyze the following coding request and identify the language and core task.
+      Request: {{input}}
+
+  - id: generate_code
+    type: llm
+    task: code
+    prompt: |
+      Write code for the following request: {{input}}
+      Analysis: {{analyze}}
+      Provide only the code block.
+
+  - id: explain
+    type: llm
+    task: chat
+    prompt: |
+      Explain the generated code briefly.
+      Code: {{generate_code}}

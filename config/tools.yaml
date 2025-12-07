@@ -1,0 +1,72 @@
+tools:
+  # Python Tools
+  - id: "python:sum_numbers"
+    kind: "function"
+    language: "python"
+    adapter: "language:python"
+    description: "Sum a list of numbers"
+    config:
+      script: "sum_numbers.py"
+    inputSchema:
+      type: "object"
+      properties:
+        numbers:
+          type: "array"
+          items:
+            type: "number"
+      required: ["numbers"]
+
+  # Node.js Tools
+  - id: "node:format_text"
+    kind: "function"
+    language: "node"
+    adapter: "language:node"
+    description: "Format text to uppercase/lowercase"
+    config:
+      module: "formatText"
+    inputSchema:
+      type: "object"
+      properties:
+        text:
+          type: "string"
+        format:
+          type: "string"
+          enum: ["upper", "lower", "title"]
+      required: ["text"]
+
+  # HTTP Tools
+  - id: "http:get_joke"
+    kind: "service"
+    language: "http"
+    adapter: "io:http"
+    description: "Get a random joke"
+    config:
+      url: "https://official-joke-api.appspot.com/random_joke"
+      method: "GET"
+
+  # Shell Tools
+  - id: "shell:list_files"
+    kind: "function"
+    language: "shell"
+    adapter: "language:shell"
+    description: "List files in current directory"
+    config:
+      command: "ls"
+      args: ["-la"]
+
+  # ETL Tools (New in v9.1)
+  - id: "etl:fileSource"
+    kind: "etl"
+    language: "node"
+    adapter: "language:node"
+    description: "Read from a file"
+    config:
+      module: "etlFileSource"
+
+  - id: "etl:fileSink"
+    kind: "etl"
+    language: "node"
+    adapter: "language:node"
+    description: "Write to a file"
+    config:
+      module: "etlFileSink"

@@ -1,0 +1,22 @@
+id: etl_log_normalization
+description: "Normalize log files"
+steps:
+  - id: load_raw
+    type: tool
+    tool: "etl:fileSource"
+  
+  - id: normalize
+    type: llm
+    task: chat
+    inputFrom: "load_raw"
+    prompt: |
+      Extract error messages from the following log content and format them as a JSON array of strings.
+      Return ONLY the JSON array.
+      
+      Log Content:
+      {{input}}
+
+  - id: write_clean
+    type: tool
+    tool: "etl:fileSink"
+    inputFrom: "normalize"
